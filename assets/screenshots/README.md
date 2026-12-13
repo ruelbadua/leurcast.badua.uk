@@ -1,6 +1,6 @@
-# CueDeck screenshots
+# LeurCast screenshots
 
-1. Put screenshots of the CueDeck app in this folder.
+1. Put screenshots of the LeurCast app in this folder.
 2. In `screenshots.js`, remove the `//` from the line for each slot you filled and set its file name.
 
 The site then shows each screenshot in place of its built-in illustration. A slot with

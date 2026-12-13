@@ -1,6 +1,6 @@
 {
-  "name": "CueDeck",
-  "short_name": "CueDeck",
+  "name": "LeurCast",
+  "short_name": "LeurCast",
   "icons": [
     { "src": "assets/favicon/android-chrome-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/favicon/android-chrome-512.png", "sizes": "512x512", "type": "image/png" },

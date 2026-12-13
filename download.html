@@ -8,7 +8,7 @@
   <script>
     /* Theme before first paint: the visitor's choice, else the device setting. */
     (function () {
-      var t; try { t = localStorage.getItem('cuedeck-theme'); } catch (e) {}
+      var t; try { t = localStorage.getItem('leurcast-theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
     })();
@@ -17,19 +17,19 @@
   <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta property="og:site_name" content="CueDeck">
+  <meta property="og:site_name" content="LeurCast">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://cuedeck.badua.uk/download.html">
-  <link rel="canonical" href="https://cuedeck.badua.uk/download.html">
-  <meta property="og:image" content="https://cuedeck.badua.uk/assets/brand/og-image.png">
+  <meta property="og:url" content="https://leurcast.badua.uk/download.html">
+  <link rel="canonical" href="https://leurcast.badua.uk/download.html">
+  <meta property="og:image" content="https://leurcast.badua.uk/assets/brand/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <title>Download CueDeck for Windows</title>
-  <meta name="description" content="Download CueDeck, free worship presentation software for Windows. Includes a 30-day trial of every Studio feature.">
-  <meta property="og:title" content="Download CueDeck">
+  <link rel="stylesheet" href="css/styles.css?v=20261213">
+  <title>Download LeurCast for Windows</title>
+  <meta name="description" content="Download LeurCast, free worship presentation software for Windows. Includes a 30-day trial of every Studio feature.">
+  <meta property="og:title" content="Download LeurCast">
   <meta property="og:description" content="Free worship presentation software for Windows, with a 30-day trial of every Studio feature.">
 </head>
 <body>
@@ -88,7 +88,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container nav__inner">
-    <a class="nav__logo" href="index.html" aria-label="CueDeck home"><img class="logo-d" src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="133" height="34"><img class="logo-l" src="assets/brand/logo-horizontal-on-light.svg" alt="CueDeck" width="133" height="34"></a>
+    <a class="nav__logo" href="index.html" aria-label="LeurCast home"><img class="logo-d" src="assets/brand/logo-horizontal-on-dark.svg" alt="LeurCast" width="167" height="34"><img class="logo-l" src="assets/brand/logo-horizontal-on-light.svg" alt="LeurCast" width="167" height="34"></a>
     <ul class="nav__links">
       <li><a href="features.html"><svg><use href="#i-sparkles"/></svg>Features</a></li>
       <li><a href="index.html#stage"><svg><use href="#i-monitor"/></svg>Stage &amp; Remote</a></li>
@@ -114,8 +114,8 @@
     <div class="glow"></div>
     <div class="container">
       <div class="dl-card reveal">
-        <img class="app-icon" src="assets/brand/icon.svg" alt="CueDeck app icon" width="104" height="104">
-        <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Download <span class="grad-text">CueDeck</span></h1>
+        <img class="app-icon" src="assets/brand/icon.svg" alt="LeurCast app icon" width="104" height="104">
+        <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Download <span class="grad-text">LeurCast</span></h1>
         <p class="lead" style="margin:0 auto 32px">Free for every church. Your first 30 days include every Studio feature, with no card and no sign-up.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#" data-download><svg><use href="#i-windows"/></svg>Download for Windows (64-bit)</a>
@@ -145,7 +145,7 @@
         <article class="card reveal" data-delay="1">
           <div class="icon icon--orange"><svg><use href="#i-monitor"/></svg></div>
           <h3>Connect your screen</h3>
-          <p>Plug in your projector or TV as a second display. CueDeck opens the audience screen there in full screen automatically.</p>
+          <p>Plug in your projector or TV as a second display. LeurCast opens the audience screen there in full screen automatically.</p>
         </article>
         <article class="card reveal" data-delay="2">
           <div class="icon icon--green"><svg><use href="#i-list"/></svg></div>
@@ -177,8 +177,8 @@
           <li>Paste the licence you receive and choose <b style="color:var(--ink)">Activate</b>, or <b style="color:var(--ink)">Load licence file…</b></li>
         </ol>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-          <a class="btn btn--primary btn--sm" href="#" data-mail="Order CueDeck Pro licence" data-body="Hello Ruel,\n\nI would like to order CueDeck Pro ($20, discounted from $25), a one-time licence for one computer.\n\nLicensed to: (church or your name)\n\nRequest code:\n(paste it here)\n\nPlease send me the payment details. Thank you!"><svg><use href="#i-cart"/></svg>Buy Pro · $20</a>
-          <a class="btn btn--orange btn--sm" href="#" data-mail="Order CueDeck Studio licence" data-body="Hello Ruel,\n\nI would like to order CueDeck Studio ($25, discounted from $30), a one-time licence for one computer.\n\nLicensed to: (church or your name)\n\nRequest code:\n(paste it here)\n\nPlease send me the payment details. Thank you!"><svg><use href="#i-cart"/></svg>Buy Studio · $25</a>
+          <a class="btn btn--primary btn--sm" href="#" data-mail="Order LeurCast Pro licence" data-body="Hello Ruel,\n\nI would like to order LeurCast Pro ($20, discounted from $25), a one-time licence for one computer.\n\nLicensed to: (church or your name)\n\nRequest code:\n(paste it here)\n\nPlease send me the payment details. Thank you!"><svg><use href="#i-cart"/></svg>Buy Pro · $20</a>
+          <a class="btn btn--orange btn--sm" href="#" data-mail="Order LeurCast Studio licence" data-body="Hello Ruel,\n\nI would like to order LeurCast Studio ($25, discounted from $30), a one-time licence for one computer.\n\nLicensed to: (church or your name)\n\nRequest code:\n(paste it here)\n\nPlease send me the payment details. Thank you!"><svg><use href="#i-cart"/></svg>Buy Studio · $25</a>
         </div>
       </div>
     </div>
@@ -188,9 +188,9 @@
     <div class="container">
       <div class="promise reveal" style="text-align:center">
         <span class="eyebrow"><svg><use href="#i-heart"/></svg>Support the project</span>
-        <h2 style="max-width:720px;margin-inline:auto">CueDeck is made with care for churches.</h2>
+        <h2 style="max-width:720px;margin-inline:auto">LeurCast is made with care for churches.</h2>
         <p class="lead" style="margin:0 auto 28px">If it serves your church well, a gift helps keep it growing. Use <b>Support this project</b> in the app's Help menu, or get in touch.</p>
-        <div class="hero__actions"><button class="btn btn--orange" type="button" data-support><svg><use href="#i-qr"/></svg>Give with GCash</button><a class="btn btn--ghost" href="#" data-mail="Support CueDeck"><svg><use href="#i-mail"/></svg>Get in touch</a></div>
+        <div class="hero__actions"><button class="btn btn--orange" type="button" data-support><svg><use href="#i-qr"/></svg>Give with GCash</button><a class="btn btn--ghost" href="#" data-mail="Support LeurCast"><svg><use href="#i-mail"/></svg>Get in touch</a></div>
       </div>
     </div>
   </section>
@@ -200,7 +200,7 @@
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <img class="logo-d" src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="140" height="36"><img class="logo-l" src="assets/brand/logo-horizontal-on-light.svg" alt="CueDeck" width="140" height="36">
+        <img class="logo-d" src="assets/brand/logo-horizontal-on-dark.svg" alt="LeurCast" width="177" height="36"><img class="logo-l" src="assets/brand/logo-horizontal-on-light.svg" alt="LeurCast" width="177" height="36">
         <p>Offline worship presentation for churches. Songs, Scripture, slides, stage display and streaming, in one calm app built for Sunday.</p>
       </div>
       <div>
@@ -226,13 +226,13 @@
         <ul>
           <li><a href="index.html#faq"><svg><use href="#i-help"/></svg>FAQ</a></li>
           <li><a href="download.html#activate"><svg><use href="#i-key"/></svg>Activate a licence</a></li>
-          <li><a href="#" data-mail="CueDeck support"><svg><use href="#i-buoy"/></svg>Contact support</a></li>
+          <li><a href="#" data-mail="LeurCast support"><svg><use href="#i-buoy"/></svg>Contact support</a></li>
           <li><a href="#support" data-support><svg><use href="#i-heart"/></svg>Support the project</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
-      <span>&copy; <span data-year>2026</span> CueDeck. Developed by Ruel Badua.</span>
+      <span>&copy; <span data-year>2026</span> LeurCast. Developed by Ruel Badua.</span>
       <span>Made for churches everywhere. Soli Deo gloria.</span>
     </div>
   </div>
@@ -244,20 +244,20 @@
     <div class="modal__head">
       <span class="icon icon--orange"><svg><use href="#i-heart"/></svg></span>
       <div>
-        <h2 id="support-title">Support CueDeck</h2>
-        <p>CueDeck is made with care for churches. A gift of any size helps keep it free for small churches and growing for everyone.</p>
+        <h2 id="support-title">Support LeurCast</h2>
+        <p>LeurCast is made with care for churches. A gift of any size helps keep it free for small churches and growing for everyone.</p>
       </div>
     </div>
     <div class="modal__grid">
       <div class="support-qr">
-        <div class="support-qr__frame"><img src="assets/support/instapay-qr.png" alt="GCash and InstaPay QR code for gifts to CueDeck" width="720" height="720" loading="lazy"></div>
+        <div class="support-qr__frame"><img src="assets/support/instapay-qr.png" alt="GCash and InstaPay QR code for gifts to LeurCast" width="720" height="720" loading="lazy"></div>
         <b><svg><use href="#i-qr"/></svg>Scan with GCash</b>
         <span>or any InstaPay bank app. Transfer fees may apply.</span>
-        <a class="btn btn--ghost btn--sm" href="assets/support/instapay-qr.png" download="CueDeck-GCash-QR.png"><svg><use href="#i-download"/></svg>Save QR code</a>
+        <a class="btn btn--ghost btn--sm" href="assets/support/instapay-qr.png" download="LeurCast-GCash-QR.png"><svg><use href="#i-download"/></svg>Save QR code</a>
       </div>
       <div class="support-alt">
         <h3><svg><use href="#i-gift"/></svg>Other ways to help</h3>
-        <a class="support-opt" href="#" data-mail="Support CueDeck" data-body="Hello Ruel,\n\nI would like to support CueDeck.\n\nName / church:\nAmount:\nPreferred way to send (PayPal, bank, other):\n\nThank you!">
+        <a class="support-opt" href="#" data-mail="Support LeurCast" data-body="Hello Ruel,\n\nI would like to support LeurCast.\n\nName / church:\nAmount:\nPreferred way to send (PayPal, bank, other):\n\nThank you!">
           <span class="icon"><svg><use href="#i-mail"/></svg></span>
           <span><b>Send an e-mail</b><small>Ask about PayPal, bank transfer or other ways</small></span>
           <svg class="support-opt__go"><use href="#i-arrow"/></svg>
@@ -269,7 +269,7 @@
         </button>
         <button class="support-opt" type="button" data-share>
           <span class="icon icon--green"><svg><use href="#i-share"/></svg></span>
-          <span><b>Share CueDeck</b><small>Tell another church about it</small></span>
+          <span><b>Share LeurCast</b><small>Tell another church about it</small></span>
           <svg class="support-opt__go"><use href="#i-arrow"/></svg>
         </button>
         <a class="support-opt" href="index.html#pricing" data-close>
@@ -292,6 +292,6 @@
 <div class="progress" aria-hidden="true"></div>
 <button class="to-top" type="button" aria-label="Back to top"><svg><use href="#i-arrow-up"/></svg></button>
 <script src="assets/screenshots/screenshots.js" defer></script>
-<script src="js/main.js?v=20261208e" defer></script>
+<script src="js/main.js?v=20261213" defer></script>
 </body>
 </html>

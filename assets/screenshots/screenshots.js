@@ -1,7 +1,7 @@
-/* CueDeck screenshots shown on the site.
+/* LeurCast screenshots shown on the site.
    Add a line for each screenshot you put in this folder, e.g.  songs: 'songs.png',
    Slots without a line keep their built-in illustration. See README.md here for the slot names. */
-window.CUEDECK_SHOTS = {
+window.LEURCAST_SHOTS = {
   // operator: 'operator.png',
   // songs: 'songs.png',
   // scripture: 'scripture.png',

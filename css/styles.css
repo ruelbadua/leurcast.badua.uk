@@ -1,8 +1,8 @@
 /* ==========================================================================
-   CueDeck website
+   LeurCast website
    Brand colours (brand/README.md):
-   Cue Blue #1e88d9 · Sky #3aa0ee · Deep Blue #1768b4 · Ink Navy #0b2545
-   Cue Orange #f08a4b · App Night #0f141c · Mist #a9bbd0
+   Cast Blue #1e88d9 · Sky #3aa0ee · Deep Blue #1768b4 · Ink Navy #0b2545
+   Signal Orange #f08a4b · App Night #0f141c · Mist #a9bbd0
    ========================================================================== */
 
 :root {
@@ -188,7 +188,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; z-index: 3; height: 40px;
 }
 
-/* ---------- App window mock (mirrors the CueDeck operator UI) ---------- */
+/* ---------- App window mock (mirrors the LeurCast operator UI) ---------- */
 .app {
   --a-base: #0e1117; --a-panel: #151922; --a-raised: #1e2331; --a-line: #2c3345; --a-muted: #8b94a9; --a-accent: #1e88d9;
   position: relative; background: var(--a-base); border-radius: 16px; overflow: hidden;
@@ -627,7 +627,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 @keyframes nudge-down { 50% { transform: translateY(2px); } }
 .btn:active { --lift: 1px; }
 
-/* ---------- Amber cursor (mirrors the glowing dot in the CueDeck mark) ---------- */
+/* ---------- Amber cursor (mirrors the glowing dot in the LeurCast mark) ---------- */
 .has-cursor, .has-cursor * { cursor: none !important; }
 .cursor-dot, .cursor-ring, .cursor-burst { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; border-radius: 50%; will-change: transform; }
 .cursor-dot {
@@ -789,7 +789,7 @@ html.menu-open .to-top { opacity: 0; pointer-events: none; }
 /* ==========================================================================
    Light and dark themes
    Dark is the original design. Light overrides page surfaces only: the app
-   pictures (.app, .mock, .stage, .stream, .phone) stay dark, like CueDeck itself.
+   pictures (.app, .mock, .stage, .stream, .phone) stay dark, like LeurCast itself.
    ========================================================================== */
 :root { color-scheme: dark; }
 .band { background: linear-gradient(180deg, transparent, rgba(15,20,28,.8) 20%, rgba(15,20,28,.8) 80%, transparent); }
@@ -910,3 +910,15 @@ html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-
 .btn.is-busy { cursor: progress; opacity: .85; }
 .btn.is-busy svg { animation: dl-bob .8s ease-in-out infinite alternate; }
 @keyframes dl-bob { to { transform: translateY(3px); } }
+
+/* LeurCast wordmark is wider than the old one: keep the top bar on one line */
+.nav__logo img { height: 30px; }
+@media (min-width: 901px) {
+  .nav__links a { white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .nav__links { gap: 0; }
+  .nav__links a { padding: 8px 9px; font-size: .9rem; }
+  .nav__links a svg { display: none; }
+  .nav__cta .btn--ghost { display: none; }
+}

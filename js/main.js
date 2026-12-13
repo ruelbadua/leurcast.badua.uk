@@ -1,17 +1,17 @@
-/* CueDeck website: small, dependency-free interactions. */
+/* LeurCast website: small, dependency-free interactions. */
 (function () {
   'use strict';
 
   // --- Site settings: change these in one place -----------------------------
   var SITE = {
-    downloadUrl: 'https://github.com/ruelbadua/cuedeck-releases/releases/latest',
-    releasesUrl: 'https://github.com/ruelbadua/cuedeck-releases/releases',
+    downloadUrl: 'https://github.com/ruelbadua/leurcast-releases/releases/latest',
+    releasesUrl: 'https://github.com/ruelbadua/leurcast-releases/releases',
     // The newest release is looked up here, and the Download button points straight at its .exe installer.
-    releasesApi: 'https://api.github.com/repos/ruelbadua/cuedeck-releases/releases/latest',
+    releasesApi: 'https://api.github.com/repos/ruelbadua/leurcast-releases/releases/latest',
     // Optional: a download link that never changes, used when GitHub's API can't be asked (it allows 60
     // look-ups an hour per visitor). Works once the installer has the same file name in every release, e.g.
-    // 'https://github.com/ruelbadua/cuedeck-releases/releases/latest/download/CueDeck-Setup.exe'
-    stableExe: 'https://github.com/ruelbadua/cuedeck-releases/releases/latest/download/CueDeck-Setup.exe',
+    // 'https://github.com/ruelbadua/leurcast-releases/releases/latest/download/LeurCast-Setup.exe'
+    stableExe: 'https://github.com/ruelbadua/leurcast-releases/releases/latest/download/LeurCast-Setup.exe',
     // Orders and support address, assembled at run time to keep simple scrapers away.
     emailUser: 'itpro.bhadz',
     emailDomain: 'gmail.com'
@@ -55,7 +55,7 @@
       })
       .then(function (found) {
         // Remember the last installer found, to fall back on when GitHub's API is unavailable.
-        if (found) { try { localStorage.setItem('cuedeck-last-installer', JSON.stringify(found)); } catch (e) {} }
+        if (found) { try { localStorage.setItem('leurcast-last-installer', JSON.stringify(found)); } catch (e) {} }
         return found;
       })
       .catch(function () {
@@ -63,7 +63,7 @@
         // release, so prefer it; the last installer this browser found may be an older version.
         if (SITE.stableExe) return { url: SITE.stableExe, name: SITE.stableExe.split('/').pop(), size: 0, tag: '' };
         try {
-          var last = JSON.parse(localStorage.getItem('cuedeck-last-installer') || 'null');
+          var last = JSON.parse(localStorage.getItem('leurcast-last-installer') || 'null');
           if (last && last.url) return last;
         } catch (e) {}
         return null;
@@ -135,7 +135,7 @@
   }
   function setTheme(t, save) {
     root.setAttribute('data-theme', t);
-    if (save) { try { localStorage.setItem('cuedeck-theme', t); } catch (e) {} }
+    if (save) { try { localStorage.setItem('leurcast-theme', t); } catch (e) {} }
     syncThemeUi();
   }
   syncThemeUi();
@@ -162,7 +162,7 @@
   if (window.matchMedia) {
     var mq = matchMedia('(prefers-color-scheme: light)');
     var follow = function (e) {
-      var saved; try { saved = localStorage.getItem('cuedeck-theme'); } catch (err) {}
+      var saved; try { saved = localStorage.getItem('leurcast-theme'); } catch (err) {}
       if (!saved) setTheme(e.matches ? 'light' : 'dark', false);
     };
     if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
@@ -335,7 +335,7 @@
   });
   document.querySelectorAll('[data-share]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var data = { title: 'CueDeck', text: 'CueDeck: free, offline worship presentation software for churches.', url: location.origin && location.origin !== 'null' ? location.origin + '/' : 'https://cuedeck.badua.uk/' };
+      var data = { title: 'LeurCast', text: 'LeurCast: free, offline worship presentation software for churches.', url: location.origin && location.origin !== 'null' ? location.origin + '/' : 'https://leurcast.badua.uk/' };
       if (navigator.share) navigator.share(data).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { toast('Link copied. Thank you for sharing!'); });
     });
@@ -343,7 +343,7 @@
 
   // --- Screenshots listed in assets/screenshots/screenshots.js replace the illustrations
   var lightbox = document.getElementById('lightbox');
-  var shots = window.CUEDECK_SHOTS || {};
+  var shots = window.LEURCAST_SHOTS || {};
   function loadShot(file, ok) {
     var img = new Image();
     img.onload = function () { ok(img); };
@@ -353,7 +353,7 @@
     var file = shots[el.dataset.shot];
     if (!file) return;
     loadShot(file, function (img) {
-      var title = el.dataset.shotTitle || 'CueDeck';
+      var title = el.dataset.shotTitle || 'LeurCast';
       img.alt = title; img.decoding = 'async';
       el.innerHTML = '';
       el.appendChild(img);
