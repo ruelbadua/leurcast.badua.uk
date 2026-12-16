@@ -922,3 +922,73 @@ html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-
   .nav__links a svg { display: none; }
   .nav__cta .btn--ghost { display: none; }
 }
+
+/* ---------- LeurCast splash mark (from the app's splash screen) ----------
+   The C draws in, the L drops into place, then the orange dot pops with its glow and ripple. */
+.splash-mark { position: relative; z-index: 1; width: 168px; margin: 0 auto 30px; }
+.splash-mark svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 36px rgba(30,136,217,.35)); }
+.splash-mark--dl { width: 150px; margin-bottom: 22px; }
+.cta__mark.splash-mark { height: auto; animation: bob 6s ease-in-out infinite; filter: none; }
+.splash-mark .sp-bar, .splash-mark .sp-dot, .splash-mark .sp-dglow, .splash-mark .sp-ripple, .splash-mark .sp-r1, .splash-mark .sp-r2, .splash-mark .sp-warm { transform-box: fill-box; transform-origin: center; }
+.splash-mark .sp-r1 { opacity: .3; } .splash-mark .sp-r2 { opacity: .16; }
+.splash-mark .sp-ripple { opacity: 0; }
+.splash-mark .sp-ring { stroke-dasharray: 1; }
+/* Before it plays (set by the script, so the mark still shows without JavaScript) */
+.splash-mark.is-armed .sp-ring { stroke-dashoffset: 1; opacity: 0; }
+.splash-mark.is-armed .sp-bar, .splash-mark.is-armed .sp-dot, .splash-mark.is-armed .sp-dglow, .splash-mark.is-armed .sp-r1, .splash-mark.is-armed .sp-r2, .splash-mark.is-armed .sp-warm { opacity: 0; }
+.splash-mark.is-play .sp-r1 { animation: sp-ringIn 1.6s cubic-bezier(.2,.7,.2,1) 0s both; --o: .3; }
+.splash-mark.is-play .sp-r2 { animation: sp-ringIn 1.6s cubic-bezier(.2,.7,.2,1) .2s both; --o: .16; }
+.splash-mark.is-play .sp-ring { animation: sp-draw 1s cubic-bezier(.5,0,.2,1) .2s both; }
+.splash-mark.is-play .sp-bar { animation: sp-drop .5s cubic-bezier(.3,1.4,.5,1) .95s both; }
+.splash-mark.is-play .sp-dot { animation: sp-pop .55s cubic-bezier(.3,1,.5,1) 1.25s both; }
+.splash-mark.is-play .sp-dglow { animation: sp-pop .55s ease-out 1.25s both, sp-dglow 2.4s ease-in-out 1.8s infinite alternate; }
+.splash-mark.is-play .sp-ripple { animation: sp-ripple 3.4s cubic-bezier(.2,.6,.3,1) 1.35s infinite; }
+.splash-mark.is-play .sp-warm { animation: sp-fade 1.6s ease-out 1.1s both, sp-breathe 5s ease-in-out 2.7s infinite alternate; }
+@keyframes sp-ringIn { from { opacity: 0; transform: scale(.72); } to { opacity: var(--o, 1); transform: scale(1); } }
+@keyframes sp-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 6% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes sp-drop { from { opacity: 0; transform: translateY(-46px); } to { opacity: 1; transform: none; } }
+@keyframes sp-pop { 0% { opacity: 0; transform: scale(0); } 60% { opacity: 1; transform: scale(1.35); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes sp-dglow { from { opacity: .35; transform: scale(1); } to { opacity: .8; transform: scale(1.5); } }
+@keyframes sp-ripple { 0% { opacity: .75; transform: scale(1); } 100% { opacity: 0; transform: scale(9); } }
+@keyframes sp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sp-breathe { from { opacity: 1; transform: scale(1); } to { opacity: .7; transform: scale(1.08); } }
+[data-theme="light"] .splash-mark .sp-rings { stroke: #9fb3cc; }
+@media (prefers-reduced-motion: reduce) { .splash-mark .sp-ripple { display: none; } }
+
+/* ---------- Plans ---------- */
+.plan .checks li[title] { cursor: help; }
+.pricing__notes { list-style: none; padding: 0; margin: 36px auto 0; max-width: 920px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; color: var(--muted); font-size: .92rem; }
+.pricing__notes li { display: flex; gap: 10px; align-items: flex-start; }
+.pricing__notes svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--sky); }
+@media (max-width: 680px) { .pricing__notes { grid-template-columns: minmax(0, 1fr); } }
+.compare--plans tbody th { width: auto; }
+.compare--plans th b { display: block; color: var(--ink); }
+.compare--plans th small { display: block; margin-top: 4px; font-weight: 400; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.compare--plans td { text-align: center; vertical-align: middle; width: 13%; }
+.compare--plans thead th:not(:first-child) { text-align: center; }
+.compare--plans td.yes svg { width: 20px; height: 20px; color: var(--sky); }
+.compare--plans .compare__group th { background: rgba(30,136,217,.08); color: var(--sky); font-family: var(--font-display); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; padding: 10px 20px; }
+.compare--plans .compare__price td { color: var(--ink); white-space: nowrap; }
+.compare .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.compare__terms { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
+.footer__author { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(58,160,238,.5); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
+.footer__author:hover { color: var(--sky); text-decoration-color: currentColor; }
+.compare--plans { table-layout: fixed; }
+.compare--plans thead th:first-child { width: 58%; }
+.compare--plans thead th:not(:first-child) { width: 14%; }
+.compare--plans td { position: relative; }
+@media (max-width: 640px) {
+  .compare--plans { min-width: 560px; font-size: .9rem; }
+  .compare--plans thead th:first-child { width: 52%; }
+  .compare--plans thead th:not(:first-child) { width: 16%; }
+  .compare--plans th, .compare--plans td { padding: 12px 12px; }
+}
+
+/* Hero tagline: three short lines */
+.hero h1.hero__title { max-width: 1100px; margin-inline: auto; }
+.hero .lead { margin-bottom: 14px; }
+.hero .lead.hero__lead2 { margin-bottom: 18px; }
+.hero__strap { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; color: var(--ink); margin: 0 auto 36px; }
+.hero h1.hero__title { font-size: clamp(2.3rem, 5.2vw, 4.2rem); }
+.hero__title .nw, .hero__title-end { white-space: nowrap; }
+.hero__title-end { display: block; }

@@ -372,6 +372,19 @@
     });
   });
 
+  // --- Splash mark: plays the app's splash animation when it scrolls into view (and again on hover)
+  document.querySelectorAll('[data-splash]').forEach(function (el) {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    el.classList.add('is-armed');
+    var play = function () { el.classList.remove('is-play'); void el.offsetWidth; el.classList.add('is-play'); };
+    var seen = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { play(); seen.disconnect(); }
+    }, { threshold: 0.5 });
+    seen.observe(el);
+    var last = 0;
+    el.addEventListener('pointerenter', function () { var now = Date.now(); if (now - last > 2500) { last = now; play(); } });
+  });
+
   // --- Amber cursor -------------------------------------------------------------
   if (finePointer && !reduceMotion) {
     var dot = document.createElement('div'), ring = document.createElement('div');

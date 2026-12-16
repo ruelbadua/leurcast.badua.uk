@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261213">
+  <link rel="stylesheet" href="css/styles.css?v=20261216b">
   <title>Download LeurCast for Windows</title>
   <meta name="description" content="Download LeurCast, free worship presentation software for Windows. Includes a 30-day trial of every Studio feature.">
   <meta property="og:title" content="Download LeurCast">
@@ -114,7 +114,19 @@
     <div class="glow"></div>
     <div class="container">
       <div class="dl-card reveal">
-        <img class="app-icon" src="assets/brand/icon.svg" alt="LeurCast app icon" width="104" height="104">
+        <div class="splash-mark splash-mark--dl" data-splash aria-hidden="true">
+        <svg viewBox="-70 -70 528 450" focusable="false">
+          <defs><filter id="splashBlur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+            <radialGradient id="splashWarm"><stop offset="0" stop-color="#f08a4b" stop-opacity=".45"/><stop offset=".5" stop-color="#f08a4b" stop-opacity=".12"/><stop offset="1" stop-color="#f08a4b" stop-opacity="0"/></radialGradient></defs>
+          <circle class="sp-warm" cx="300" cy="155" r="230" fill="url(#splashWarm)"/>
+          <g class="sp-rings" fill="none" stroke="#5b7090" stroke-width="1.5"><circle class="sp-r1" cx="194" cy="155" r="215"/><circle class="sp-r2" cx="194" cy="155" r="300"/></g>
+          <path class="sp-ring" pathLength="1" d="M357.39 83.30A125 125 0 1 0 357.39 226.70" fill="none" stroke="#1E88D9" stroke-width="60" stroke-linecap="round"/>
+          <g class="sp-bar"><path d="M30 30V200A80 80 0 0 0 110 280H255" fill="none" stroke="#1E88D9" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <circle class="sp-dglow" cx="362" cy="155" r="26" fill="#F08A4B" filter="url(#splashBlur)"/>
+          <circle class="sp-ripple" cx="362" cy="155" r="26" fill="none" stroke="#F08A4B" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          <circle class="sp-dot" cx="362" cy="155" r="26" fill="#F08A4B"/>
+        </svg>
+      </div>
         <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Download <span class="grad-text">LeurCast</span></h1>
         <p class="lead" style="margin:0 auto 32px">Free for every church. Your first 30 days include every Studio feature, with no card and no sign-up.</p>
         <div class="hero__actions">
@@ -232,7 +244,7 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>&copy; <span data-year>2026</span> LeurCast. Developed by Ruel Badua.</span>
+      <span>&copy; <span data-year>2026</span> LeurCast. Developed by <a class="footer__author" href="https://ruel.badua.uk/" target="_blank" rel="noopener">Ruel Badua</a>.</span>
       <span>Made for churches everywhere. Soli Deo gloria.</span>
     </div>
   </div>
@@ -292,6 +304,6 @@
 <div class="progress" aria-hidden="true"></div>
 <button class="to-top" type="button" aria-label="Back to top"><svg><use href="#i-arrow-up"/></svg></button>
 <script src="assets/screenshots/screenshots.js" defer></script>
-<script src="js/main.js?v=20261213" defer></script>
+<script src="js/main.js?v=20261216b" defer></script>
 </body>
 </html>

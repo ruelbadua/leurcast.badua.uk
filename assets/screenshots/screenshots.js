@@ -2,7 +2,7 @@
    Add a line for each screenshot you put in this folder, e.g.  songs: 'songs.png',
    Slots without a line keep their built-in illustration. See README.md here for the slot names. */
 window.LEURCAST_SHOTS = {
-  // operator: 'operator.png',
+  operator: 'operator.webp',
   // songs: 'songs.png',
   // scripture: 'scripture.png',
   // presentations: 'presentations.png',
