@@ -1059,3 +1059,13 @@ html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-
 .rel-home__more svg { width: 16px; height: 16px; }
 .dl-card .meta .meta__link { color: var(--sky); }
 .changelog:has(.rel-error)::before, .changelog:has(.rel--loading)::before { display: none; }
+
+/* Top bar with "What's new": text-only links on desktop (icons stay in the phone menu), logo never squeezed */
+.nav__logo { flex: none; }
+@media (min-width: 901px) {
+  .nav__links { gap: 2px; }
+  .nav__links a svg { display: none; }
+  .nav__links a { padding: 8px 12px; }
+}
+@media (min-width: 901px) and (max-width: 1240px) { .nav__links a { padding: 8px 8px; } }
+@media (min-width: 901px) and (max-width: 1060px) { .nav__links .nav__dl-link { display: none; } }
