@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies, so it runs on
 | `index.html` | Home: hero with a live product mock, modules, stage and remote, streaming, pricing, FAQ |
 | `features.html` | Full feature list by module, with Pro/Studio marks and a plan comparison table |
 | `download.html` | Windows download, setup steps, requirements and licence activation |
+| `releases.html` | What's new: the current version and the release notes of every update, read live from GitHub Releases |
 | `404.html` | Not-found page (GitHub Pages uses it automatically) |
 
 ## Structure

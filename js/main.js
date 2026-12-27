@@ -46,12 +46,27 @@
     var exe = exes[0];
     return exe ? { url: exe.browser_download_url, name: exe.name, size: exe.size, tag: rel.tag_name || '' } : null;
   };
+  // One request for the release list per page, shared by the Download buttons and the release notes.
+  var releasesPromise = null;
+  var getReleases = function () {
+    if (!releasesPromise) releasesPromise = window.fetch
+      ? getJson(SITE.releasesApi.replace(/\/latest$/, '') + '?per_page=30')
+      : Promise.reject(new Error('no fetch'));
+    return releasesPromise;
+  };
   var findInstaller = function () {
-    return getJson(SITE.releasesApi.replace(/\/latest$/, '') + '?per_page=30')
+    return getReleases()
       .then(function (list) {
-        var best = null;
-        list.forEach(function (rel) { var f = asResult(rel); if (f && (!best || newer(f.tag, best.tag))) best = f; });
-        return best;
+        // The highest stable version with an installer; a pre-release only when no stable release has one.
+        var pick = function (stableOnly) {
+          var best = null;
+          list.forEach(function (rel) {
+            if (stableOnly && rel.prerelease) return;
+            var f = asResult(rel); if (f && (!best || newer(f.tag, best.tag))) best = f;
+          });
+          return best;
+        };
+        return pick(true) || pick(false);
       })
       .then(function (found) {
         // Remember the last installer found, to fall back on when GitHub's API is unavailable.
@@ -106,6 +121,76 @@
     });
   }
   document.querySelectorAll('[data-releases]').forEach(function (a) { a.href = SITE.releasesUrl; a.target = '_blank'; a.rel = 'noopener'; });
+
+  // --- Release notes: the current version and what changed, read live from GitHub Releases ----------
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var inline = function (t) {
+    return esc(t)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  };
+  // A small, safe Markdown reader for release notes: headings, bullet lists, bold, code and links.
+  var notesHtml = function (body, tag) {
+    var lines = String(body || '').replace(/\r/g, '').split('\n');
+    var ver = String(tag || '').replace(/^v/i, '');
+    while (lines.length && (!lines[0].trim() || lines[0].trim().replace(/^#+\s*/, '').replace(/^v/i, '') === ver)) lines.shift();
+    var out = [], list = false, para = [];
+    var flush = function () { if (para.length) { out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; } };
+    var closeList = function () { if (list) { out.push('</ul>'); list = false; } };
+    lines.forEach(function (raw) {
+      var line = raw.trim(), m;
+      if (!line) { flush(); closeList(); return; }
+      if ((m = line.match(/^#{1,6}\s+(.*)$/))) { flush(); closeList(); out.push('<h4>' + inline(m[1]) + '</h4>'); return; }
+      if ((m = line.match(/^[-*+]\s+(.*)$/))) { flush(); if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inline(m[1]) + '</li>'); return; }
+      closeList(); para.push(line);
+    });
+    flush(); closeList();
+    return out.join('') || '<p class="rel__empty">No notes were written for this release.</p>';
+  };
+  var fmtDate = function (iso) {
+    if (!iso) return '';
+    try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return iso.slice(0, 10); }
+  };
+  var changelog = document.querySelector('[data-changelog]');
+  var latestCards = document.querySelectorAll('[data-rel-current]');
+  if (changelog || latestCards.length) {
+    getReleases().then(function (list) {
+      var rels = (list || []).filter(function (r) { return !r.draft; });
+      rels.sort(function (a, b) { return newer(a.tag_name, b.tag_name) ? -1 : newer(b.tag_name, a.tag_name) ? 1 : 0; });
+      if (!rels.length) throw new Error('no releases');
+      var top = rels.filter(function (r) { return !r.prerelease; })[0] || rels[0];
+      var topExe = asResult(top);
+      latestCards.forEach(function (card) {
+        var v = card.querySelector('[data-rel-ver]'); if (v) v.textContent = 'Version ' + String(top.tag_name || top.name).replace(/^v/i, '');
+        var m = card.querySelector('[data-rel-meta]');
+        if (m) m.textContent = 'Released ' + fmtDate(top.published_at || top.created_at) + (topExe && topExe.size ? ' · ' + (topExe.size / 1048576).toFixed(0) + ' MB' : '') + ' · Windows 10 and 11 (64-bit)';
+        var n = card.querySelector('[data-rel-notes]'); if (n) n.innerHTML = notesHtml(top.body, top.tag_name);
+        card.classList.add('is-ready');
+      });
+      if (!changelog) return;
+      changelog.innerHTML = rels.map(function (r, i) {
+        var exe = asResult(r);
+        var ver = String(r.tag_name || r.name).replace(/^v/i, '');
+        var tags = (r === top ? '<span class="rel-tag rel-tag--latest">Latest</span>' : '') + (r.prerelease ? '<span class="rel-tag rel-tag--pre">Pre-release</span>' : '');
+        return '<article class="rel reveal is-in' + (r === top ? ' rel--current' : '') + '" id="v' + esc(ver) + '">' +
+          '<div class="rel__side"><span class="rel__dot"></span><time datetime="' + esc(r.published_at || '') + '">' + esc(fmtDate(r.published_at || r.created_at)) + '</time></div>' +
+          '<div class="rel__card"><header class="rel__head"><h3><a href="#v' + esc(ver) + '">Version ' + esc(ver) + '</a></h3>' + tags + '</header>' +
+          '<div class="rel__notes">' + notesHtml(r.body, r.tag_name) + '</div>' +
+          '<footer class="rel__foot">' + (exe ? '<a href="' + esc(exe.url) + '"><svg><use href="#i-download"/></svg>' + esc(exe.name) + (exe.size ? ' · ' + (exe.size / 1048576).toFixed(0) + ' MB' : '') + '</a>' : '') +
+          '<a href="' + esc(r.html_url || SITE.releasesUrl) + '" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>On GitHub</a></footer></div></article>';
+      }).join('');
+    }).catch(function () {
+      latestCards.forEach(function (card) {
+        var m = card.querySelector('[data-rel-meta]'); if (m) m.textContent = 'The newest version, with automatic updates.';
+        var v = card.querySelector('[data-rel-ver]'); if (v) v.textContent = 'Latest version';
+        var n = card.querySelector('[data-rel-notes]'); if (n) n.innerHTML = '<p>The release notes could not be loaded just now. <a href="' + SITE.releasesUrl + '" target="_blank" rel="noopener">Read them on GitHub</a>.</p>';
+        card.classList.add('is-ready');
+      });
+      if (changelog) changelog.innerHTML = '<div class="rel-error"><p>The release notes could not be loaded from GitHub just now. Please try again in a few minutes.</p><a class="btn btn--ghost" href="' + SITE.releasesUrl + '" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Read them on GitHub</a></div>';
+    });
+  }
 
   // E-mail links: data-mail="subject" and optional data-body
   var email = SITE.emailUser + '@' + SITE.emailDomain;

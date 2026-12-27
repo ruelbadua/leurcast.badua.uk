@@ -992,3 +992,70 @@ html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-
 .hero h1.hero__title { font-size: clamp(2.3rem, 5.2vw, 4.2rem); }
 .hero__title .nw, .hero__title-end { white-space: nowrap; }
 .hero__title-end { display: block; }
+
+/* ---------- Release notes ---------- */
+.rel-current { max-width: 920px; margin: 0 auto 64px; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  padding: 30px 34px; border-radius: 24px; border: 1px solid rgba(58,160,238,.4);
+  background: radial-gradient(500px circle at 0% 0%, rgba(30,136,217,.18), transparent 60%), rgba(21,26,36,.75); box-shadow: 0 30px 80px -40px rgba(30,136,217,.6); }
+.rel-current__label { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sky); }
+.rel-current__label svg { width: 16px; height: 16px; }
+.rel-current__ver { display: flex; align-items: center; gap: 12px; margin: 8px 0 6px; flex-wrap: wrap; }
+.rel-current__ver b { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.2rem); color: var(--ink); letter-spacing: -.02em; }
+.rel-current__meta { color: var(--muted); font-size: .95rem; }
+.rel-current__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.rel-current:not(.is-ready) .rel-current__ver b { opacity: .5; }
+.rel-tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.rel-tag--latest { background: rgba(34,197,94,.14); color: #4ade80; border: 1px solid rgba(74,222,128,.35); }
+.rel-tag--pre { background: rgba(240,138,75,.14); color: var(--cue-orange); border: 1px solid rgba(240,138,75,.4); }
+
+.changelog { max-width: 920px; margin: 0 auto; position: relative; }
+.changelog::before { content: ""; position: absolute; left: 150px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--line-strong), transparent); }
+.rel { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 34px; margin-bottom: 34px; scroll-margin-top: 110px; }
+.rel__side { position: relative; padding-top: 22px; text-align: right; padding-right: 26px; color: var(--muted); font-size: .88rem; }
+.rel__dot { position: absolute; right: -8px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--cue-blue, #1e88d9); box-shadow: 0 0 0 5px rgba(30,136,217,.2); }
+.rel--current .rel__dot { background: var(--cue-orange); box-shadow: 0 0 0 5px rgba(240,138,75,.22), 0 0 18px rgba(240,138,75,.7); }
+.rel__card { border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; background: rgba(21,26,36,.6); transition: border-color .25s, transform .25s; }
+.rel__card:hover { border-color: rgba(58,160,238,.45); transform: translateY(-2px); }
+.rel__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.rel__head h3 { margin: 0; font-size: 1.3rem; }
+.rel__head h3 a { color: var(--ink); }
+.rel__notes { color: var(--muted); font-size: .96rem; line-height: 1.65; }
+.rel__notes h4 { color: var(--ink); font-size: 1rem; margin: 16px 0 6px; }
+.rel__notes ul { margin: 6px 0 10px; padding-left: 20px; }
+.rel__notes li { margin: 4px 0; }
+.rel__notes p { margin: 6px 0; }
+.rel__notes a { color: var(--sky); word-break: break-word; }
+.rel__notes code { font-size: .88em; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,.06); }
+.rel__notes b { color: var(--ink); }
+.rel__foot { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .88rem; }
+.rel__foot a { display: inline-flex; align-items: center; gap: 7px; color: var(--sky); }
+.rel__foot svg { width: 16px; height: 16px; }
+.rel--loading { display: grid; gap: 12px; padding: 26px; border: 1px solid var(--line); border-radius: 20px; margin-left: 184px; }
+.rel--loading span { height: 14px; border-radius: 8px; background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.1), rgba(255,255,255,.04)); background-size: 200% 100%; animation: rel-shimmer 1.4s linear infinite; }
+.rel--loading span:first-child { width: 30%; height: 20px; } .rel--loading span:last-child { width: 70%; }
+@keyframes rel-shimmer { to { background-position: -200% 0; } }
+.rel-error { text-align: center; color: var(--muted); padding: 30px; border: 1px dashed var(--line-strong); border-radius: 20px; }
+.rel-error .btn { margin-top: 10px; }
+@media (max-width: 680px) {
+  .changelog::before { left: 7px; }
+  .rel { grid-template-columns: minmax(0, 1fr); padding-left: 30px; }
+  .rel__side { text-align: left; padding: 0 0 8px; }
+  .rel__dot { right: auto; left: -30px; top: 4px; }
+  .rel--loading { margin-left: 30px; }
+  .rel-current { padding: 24px; }
+}
+[data-theme="light"] .rel-current { background: radial-gradient(500px circle at 0% 0%, rgba(30,136,217,.12), transparent 60%), #fff; }
+[data-theme="light"] .rel__card { background: #fff; }
+[data-theme="light"] .rel-tag--latest { color: #15803d; }
+[data-theme="light"] .rel__notes code { background: #eef3f9; }
+
+/* Home page: latest release card */
+.rel-home { max-width: 920px; margin: 0 auto; flex-direction: column; align-items: stretch; }
+.rel-home .rel-current__top { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.rel-home .rel__notes { border-top: 1px solid var(--line); padding-top: 16px; max-height: 260px; overflow: hidden; position: relative; }
+.rel-home .rel__notes::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(transparent, rgba(19,24,33,.95)); pointer-events: none; }
+[data-theme="light"] .rel-home .rel__notes::after { background: linear-gradient(transparent, #fff); }
+.rel-home__more { display: inline-flex; align-items: center; gap: 8px; color: var(--sky); font-weight: 600; }
+.rel-home__more svg { width: 16px; height: 16px; }
+.dl-card .meta .meta__link { color: var(--sky); }
+.changelog:has(.rel-error)::before, .changelog:has(.rel--loading)::before { display: none; }
