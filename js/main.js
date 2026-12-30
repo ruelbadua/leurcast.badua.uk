@@ -8,6 +8,8 @@
     releasesUrl: 'https://github.com/ruelbadua/leurcast-releases/releases',
     // The newest release is looked up here, and the Download button points straight at its .exe installer.
     releasesApi: 'https://api.github.com/repos/ruelbadua/leurcast-releases/releases/latest',
+    // How many releases the What's new page lists; older ones stay on GitHub.
+    releasesShown: 3,
     // Optional: a download link that never changes, used when GitHub's API can't be asked (it allows 60
     // look-ups an hour per visitor). Works once the installer has the same file name in every release, e.g.
     // 'https://github.com/ruelbadua/leurcast-releases/releases/latest/download/LeurCast-Setup.exe'
@@ -151,7 +153,7 @@
   };
   var fmtDate = function (iso) {
     if (!iso) return '';
-    try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return iso.slice(0, 10); }
+    try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return iso.slice(0, 10); }
   };
   var changelog = document.querySelector('[data-changelog]');
   var latestCards = document.querySelectorAll('[data-rel-current]');
@@ -170,7 +172,8 @@
         card.classList.add('is-ready');
       });
       if (!changelog) return;
-      changelog.innerHTML = rels.map(function (r, i) {
+      var shown = rels.slice(0, SITE.releasesShown);
+      changelog.innerHTML = shown.map(function (r, i) {
         var exe = asResult(r);
         var ver = String(r.tag_name || r.name).replace(/^v/i, '');
         var tags = (r === top ? '<span class="rel-tag rel-tag--latest">Latest</span>' : '') + (r.prerelease ? '<span class="rel-tag rel-tag--pre">Pre-release</span>' : '');
@@ -180,7 +183,9 @@
           '<div class="rel__notes">' + notesHtml(r.body, r.tag_name) + '</div>' +
           '<footer class="rel__foot">' + (exe ? '<a href="' + esc(exe.url) + '"><svg><use href="#i-download"/></svg>' + esc(exe.name) + (exe.size ? ' · ' + (exe.size / 1048576).toFixed(0) + ' MB' : '') + '</a>' : '') +
           '<a href="' + esc(r.html_url || SITE.releasesUrl) + '" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>On GitHub</a></footer></div></article>';
-      }).join('');
+      }).join('') + (rels.length > shown.length
+        ? '<div class="rel-more"><a class="btn btn--ghost" href="' + esc(SITE.releasesUrl) + '" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Older releases on GitHub</a></div>'
+        : '');
     }).catch(function () {
       latestCards.forEach(function (card) {
         var m = card.querySelector('[data-rel-meta]'); if (m) m.textContent = 'The newest version, with automatic updates.';
@@ -468,6 +473,28 @@
     seen.observe(el);
     var last = 0;
     el.addEventListener('pointerenter', function () { var now = Date.now(); if (now - last > 2500) { last = now; play(); } });
+  });
+
+  // --- Tutorial video: a light poster first; the YouTube player loads only when someone presses Play.
+  document.querySelectorAll('[data-video]').forEach(function (box) {
+    var id = box.dataset.video, btn = box.querySelector('.video__poster'), img = box.querySelector('img');
+    if (img) img.addEventListener('load', function () {
+      // YouTube serves a tiny grey placeholder when a video has no full-size thumbnail.
+      if (img.naturalWidth <= 120) img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+    });
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1';
+      f.title = box.dataset.videoTitle || 'Video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.innerHTML = '';
+      box.appendChild(f);
+      box.classList.add('is-playing');
+      f.focus();
+    });
   });
 
   // --- Amber cursor -------------------------------------------------------------
