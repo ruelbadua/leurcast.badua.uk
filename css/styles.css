@@ -1105,3 +1105,14 @@ html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-
 .video__more svg { width: 18px; height: 18px; color: #ff0033; }
 @media (max-width: 640px) { .video { border-radius: 14px; } .video__play { width: 68px; height: 68px; margin: -34px 0 0 -34px; } .video__play svg { width: 28px; height: 28px; } }
 @media (prefers-reduced-motion: reduce) { .video__play::before { animation: none; } }
+
+/* ---------- While the tutorial plays: a quiet page so the video stays smooth ---------- */
+html.video-on *, html.video-on *::before, html.video-on *::after { animation-play-state: paused !important; }
+html.video-on .cursor-dot, html.video-on .cursor-ring { display: none; }
+html.video-on.has-cursor, html.video-on.has-cursor * { cursor: auto !important; }
+html.video-on .nav, html.video-on .nav::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.video-on .nav.is-scrolled::before, html.video-on .nav::before { background: rgba(15,20,28,.96); }
+[data-theme="light"].video-on .nav::before { background: rgba(245,248,252,.97); }
+.video.is-playing { box-shadow: 0 20px 60px -30px rgba(30,136,217,.45); transform: none; filter: none; }
+.video.is-playing iframe { background: #000; }
+.video__more { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; }
