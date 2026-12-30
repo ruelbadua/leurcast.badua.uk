@@ -493,6 +493,8 @@
       box.innerHTML = '';
       box.appendChild(f);
       box.classList.add('is-playing');
+      // Give the video the whole computer: pause the page's decorative animations while it plays.
+      document.documentElement.classList.add('video-on');
       f.focus();
     });
   });
@@ -519,11 +521,14 @@
       document.body.appendChild(b); setTimeout(function () { b.remove(); }, 650);
     });
     window.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
-    (function loop() {
+    // The ring eases after the pointer, and the loop stops once it has caught up (no work while the mouse rests).
+    var ringRaf = 0;
+    var loop = function () {
       rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
       ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-      requestAnimationFrame(loop);
-    })();
+      ringRaf = (Math.abs(mx - rx) > 0.3 || Math.abs(my - ry) > 0.3) ? requestAnimationFrame(loop) : 0;
+    };
+    window.addEventListener('pointermove', function () { if (!ringRaf) ringRaf = requestAnimationFrame(loop); }, { passive: true });
     // Dialogs sit in the top layer, above the cursor: move the cursor into an open dialog.
     document.querySelectorAll('dialog').forEach(function (d) {
       d.addEventListener('close', function () { document.body.appendChild(ring); document.body.appendChild(dot); });
